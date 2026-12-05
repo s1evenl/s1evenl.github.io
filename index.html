@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  To edit: change the text inside <body>.
+  Yellow-highlighted text (<mark>) is placeholder copy. Replace it and remove the <mark> tags.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>s1evenl</title>
+  <meta name="description" content="About s1evenl: who I am, what I build, and how to reach me.">
+  <link rel="icon" href="https://github.com/s1evenl.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cobalt: #2340c8;
+      --paper: #f6f7fb;
+      --ink: #14182b;
+      --muted: #5a6178;
+      --rule: #d5dae8;
+      --mark: #ffe27a;
+      --pad: clamp(1.5rem, 5vw, 4rem);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Archivo, system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+    a { color: var(--cobalt); text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 2px; }
+    mark { background: var(--mark); color: var(--ink); padding: 0 0.15em; }
+
+    header {
+      background: var(--cobalt);
+      color: var(--paper);
+      padding: var(--pad);
+      padding-top: calc(var(--pad) * 1.5);
+    }
+    header img {
+      display: block;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--paper);
+    }
+    h1 {
+      margin: 1.5rem 0 1.25rem;
+      font-size: clamp(3.5rem, 17vw, 12.5rem);
+      font-stretch: 125%;
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.035em;
+    }
+    header p { margin: 0; max-width: 34ch; font-size: 1.375rem; line-height: 1.4; }
+
+    main { padding: 0 var(--pad) var(--pad); max-width: 68rem; }
+    section {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 0.75rem 3rem;
+      padding: 2.75rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    section:first-child { border-top: 0; }
+    h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-stretch: 112%;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+    section > div { max-width: 62ch; }
+    section p { margin: 0 0 1rem; }
+    section p:last-child { margin-bottom: 0; }
+
+    .projects { list-style: none; margin: 0; padding: 0; }
+    .projects li + li { margin-top: 1.75rem; }
+    h3 { margin: 0 0 0.25rem; font-size: 1.25rem; font-stretch: 110%; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+
+    @media (max-width: 700px) {
+      section { grid-template-columns: 1fr; padding: 2rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://github.com/s1evenl.png" alt="s1evenl's profile picture" width="72" height="72">
+    <h1>s1evenl</h1>
+    <p><mark>One sentence about who you are and what you're into.</mark></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About</h2>
+      <div>
+        <p><mark>A few sentences about you: what you're studying or working on, how you got into it, and what you want to do next.</mark></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div>
+        <ul class="projects">
+          <li>
+            <h3><a href="https://github.com/s1evenl/bwsi-css-labs">bwsi-css-labs</a></h3>
+            <p>Labs and practice material for the BWSI CSS class.</p>
+            <p class="meta">Python, forked repo</p>
+          </li>
+          <li>
+            <h3><mark>Project name</mark></h3>
+            <p><mark>What it does and what you built. Link the name to the repo or a demo.</mark></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div>
+        <p><mark>The languages, tools and topics you work with.</mark></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div>
+        <p><a href="https://github.com/s1evenl">github.com/s1evenl</a></p>
+        <p><mark>Add an email address or other links here.</mark></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
