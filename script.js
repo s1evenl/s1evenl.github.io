@@ -33,20 +33,33 @@ function drawTraces() {
     }
   }
   $('#traces').innerHTML = `<path d="${lines}"/>${vias}`;
+  wires = lines.split(/(?=M)/);
 }
+let wires = [];
+// Now and then a packet runs along one of the traces.
+if (!still) setInterval(() => {
+  if (document.hidden || !wires.length) return;
+  const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  pulse.setAttribute('d', wires[Math.floor(Math.random() * wires.length)]);
+  pulse.setAttribute('class', 'pulse');
+  $('#traces').append(pulse);
+  const length = pulse.getTotalLength();
+  pulse.style.strokeDasharray = `46 ${length}`;
+  pulse.animate({ strokeDashoffset: [46, -length] }, { duration: 600 + length * 1.5, easing: 'cubic-bezier(.4, 0, .5, 1)' }).finished.finally(() => pulse.remove());
+}, 2400);
 
 /* ---------- Hero: the cursor switches the connector on wherever it goes ---------- */
 
-const reveal = (() => {
+(() => {
   const hero = $('#top'), img = $('#hero-day'), canvas = $('#reveal'), button = $('#power');
+  if (!hero) return;
   const nightSource = () => img.currentSrc.replace('hero-day', 'hero-night');
   let on = false, timer;
   // The page behind the canvas changes colour while the canvas covers it, so nobody sees the switch.
-  const setTheme = () => { hero.dataset.theme = on ? 'night' : 'day'; document.body.classList.add('snap'); currentHop = -1; updateHop(); requestAnimationFrame(() => document.body.classList.remove('snap')); };
+  const setTheme = () => { hero.dataset.theme = on ? 'night' : 'day'; document.body.classList.add('snap'); updateTheme(); requestAnimationFrame(() => document.body.classList.remove('snap')); };
   let toggled = () => { img.src = on ? nightSource() : img.dataset.day; setTheme(); }; // without WebGL the button swaps the picture
   button.addEventListener('click', () => {
     on = !on;
-    button.setAttribute('aria-pressed', on);
     button.textContent = on ? 'Power it off' : 'Power it on';
     toggled();
   });
@@ -220,7 +233,8 @@ const reveal = (() => {
 /* ---------- The plug-in sequence: 48 rendered frames, picked by scroll position ---------- */
 
 const plug = (() => {
-  const COUNT = 48, section = $('#compete'), canvas = $('#plug'), ctx = canvas.getContext('2d');
+  const COUNT = 48, section = $('#compete'), canvas = $('#plug'), ctx = canvas?.getContext('2d');
+  if (!section) return;
   const steps = [...section.querySelectorAll('.step')];
   const RANGES = [[-1, .26], [.35, .62], [.74, 2]]; // when each caption shows
   const frames = [];
@@ -316,7 +330,8 @@ for (const img of document.querySelectorAll('[data-photo]')) {
 }
 
 const reel = (() => {
-  const section = $('#photos'), track = $('#reel'), stage = section.firstElementChild;
+  const section = $('#photos'), track = $('#reel'), stage = section?.firstElementChild;
+  if (!section) return;
   let run = 0;
   if (swipe) { stage.tabIndex = 0; stage.setAttribute('role', 'group'); stage.ariaLabel = 'Photos, scroll sideways'; }
   return {
@@ -333,7 +348,7 @@ const reel = (() => {
 
 const cipher = (() => {
   const box = $('#cipher'), key = $('#cipher-key');
-  if (still) return { measure() {}, update() {} };
+  if (still || !box) return;
   const text = box.textContent;
   const words = text.split(' ').map(word => el('i', { textContent: word }));
   const visual = el('span', { ariaHidden: 'true' });
@@ -370,37 +385,56 @@ const cipher = (() => {
   };
 })();
 
-/* ---------- Hops: section tracking and the traceroute menu ---------- */
+/* ---------- The page takes the colours of the section in the middle of the screen ---------- */
 
-const hops = sections.map(section => ({ section, name: section.dataset.hop, id: section.id, ms: null }));
-let currentHop = -1;
-
-function updateHop() {
+function updateTheme() {
   const middle = scrollY + innerHeight / 2;
-  let i = hops.findLastIndex(h => h.section.offsetTop <= middle);
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) i = hops.length - 1;
-  i = Math.max(i, 0);
-  if (i === currentHop) return;
-  currentHop = i;
-  hops[i].ms ??= Math.max(1, Math.round(performance.now()));
-  const theme = hops[i].section.dataset.theme;
+  const { theme } = (sections.findLast(s => s.offsetTop <= middle && s.offsetHeight) ?? sections[0]).dataset;
+  if (theme === document.body.dataset.theme) return;
   document.body.dataset.theme = theme;
   $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue(`--${theme}`);
 }
 
-const trace = $('#trace');
-$('#open-trace').addEventListener('click', () => {
-  $('#trace-list').replaceChildren(...hops.map((hop, i) => {
-    const link = el('a', { href: `#${hop.id}` },
+/* ---------- Hops: every page is a stop on the traceroute menu ---------- */
+
+const here = pageAt(location.pathname);
+// When this visit began, and how long it took to reach each page. Only this browser tab keeps it.
+const visit = (() => {
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem('visit')); } catch { /* storage is blocked, so count this page only */ }
+  const now = saved?.hops ? saved : { start: performance.timeOrigin, hops: {} };
+  if (here >= 0) now.hops[PAGES[here].id] ??= Math.max(1, Math.round(Date.now() - now.start));
+  try { sessionStorage.setItem('visit', JSON.stringify(now)); } catch { /* same */ }
+  return now;
+})();
+const reached = page => visit.hops[page.id];
+
+const dialogHead = (id, text) => el('div', { className: 'dialog-head' },
+  el('h2', { id, textContent: text }),
+  el('form', { method: 'dialog' }, el('button', { className: 'btn', textContent: 'Close' })));
+
+const trace = el('dialog', { id: 'trace', className: 'trace' },
+  dialogHead('trace-title', 'Tracing the route to Steven'),
+  el('ol', {}, ...PAGES.map((page, i) => {
+    const link = el('a', { href: `${page.id}.html` },
       el('span', { textContent: i + 1 }),
-      el('b', { textContent: hop.name }),
-      el('span', { textContent: hop.ms ? `${hop.ms.toLocaleString('en-US')} ms` : '* * *' }));
-    if (i === currentHop) link.setAttribute('aria-current', 'true');
-    link.addEventListener('click', () => trace.close());
+      el('b', { textContent: page.name }),
+      el('span', { textContent: reached(page) ? `${reached(page).toLocaleString('en-US')} ms` : '* * *' }));
+    if (i === here) link.setAttribute('aria-current', 'page');
     return el('li', {}, link);
-  }));
-  trace.showModal();
-});
+  })),
+  el('p', { textContent: 'Times are how long you took to reach each page. Stars mean no reply yet.' }));
+trace.setAttribute('aria-labelledby', 'trace-title');
+document.body.append(trace);
+$('#open-trace').addEventListener('click', () => trace.showModal());
+
+const consoleOut = el('div', { id: 'console-out', className: 'console-out', role: 'log', tabIndex: 0, ariaLabel: 'Console output' });
+const consoleIn = el('input', { id: 'console-in', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'send' });
+const consoleForm = el('form', { className: 'console-form' }, el('label', { htmlFor: 'console-in', textContent: 'steven#' }), consoleIn);
+const consoleDialog = el('dialog', { id: 'console', className: 'console' }, dialogHead('console-title', 'Console'), consoleOut, consoleForm);
+consoleDialog.setAttribute('aria-labelledby', 'console-title');
+document.body.append(consoleDialog);
+
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', e => { // clicks on the dimmed page close it, clicks on the dialog's own margin don't
     const box = dialog.getBoundingClientRect();
@@ -409,141 +443,22 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
 }
 
-/* ---------- Firewall game: allow or block each connection ---------- */
+/* ---------- Family: the lights come on when you arrive ---------- */
 
 (() => {
-  const middle = $('#gate-middle'), marks = $('#gate-marks'), verdict = $('#gate-verdict');
-  const buttons = { block: $('#gate-block'), allow: $('#gate-allow') };
-  let choices = [];
-
-  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-  const row = (term, text) => [el('dt', { textContent: term }), el('dd', { textContent: text })];
-
-  function show() {
-    const c = CONNECTIONS[choices.length];
-    const over = !c;
-    buttons.block.disabled = buttons.allow.disabled = over;
-    marks.replaceChildren(...CONNECTIONS.map(({ allow }, i) => {
-      const state = i >= choices.length ? '' : choices[i] === allow ? 'right' : 'wrong';
-      return el('li', { className: state }, el('span', { className: 'sr', textContent: `Connection ${i + 1}: ${state || 'waiting'}` }));
-    }));
-    if (over) {
-      const { right, letIn, lockedOut } = scoreGate(choices);
-      const again = el('button', { type: 'button', className: 'btn btn-solid', textContent: 'Play again' });
-      again.addEventListener('click', () => { choices = []; verdict.textContent = 'Choose Allow or Block for each connection.'; show(); buttons.block.focus(); });
-      middle.replaceChildren(el('div', { className: 'gate-card gate-end' },
-        el('h4', { textContent: `${right} of ${CONNECTIONS.length} right` }),
-        el('p', { textContent: [
-          letIn ? `${plural(letIn, 'attacker', 'attackers')} got in.` : 'No attackers got in.',
-          lockedOut ? `${plural(lockedOut, 'person', 'people')} with a good reason got locked out.` : 'Nobody with a good reason got locked out.',
-        ].join(' ') }), again));
-      again.focus({ preventScroll: true });
-      return;
-    }
-    middle.replaceChildren(el('div', { className: 'gate-card' },
-      el('h4', { textContent: `Connection ${choices.length + 1} of ${CONNECTIONS.length}` }),
-      el('dl', {}, ...row('From', c.from), ...row('Wants', c.wants), ...row('Activity', c.does))));
-  }
-
-  function decide(allowed) {
-    const c = CONNECTIONS[choices.length];
-    const leaving = middle.firstChild;
-    choices.push(allowed);
-    verdict.replaceChildren(el('b', { textContent: allowed === c.allow ? 'Good call. ' : `You ${allowed ? 'allowed' : 'blocked'} it, but shouldn't have. ` }), c.why);
-    show();
-    if (still) return;
-    leaving.classList.add('leaving');
-    leaving.ariaHidden = 'true';
-    middle.append(leaving);
-    leaving.animate(
-      { translate: ['0 0', allowed ? '60% 0' : '-60% 0'], rotate: ['0deg', allowed ? '5deg' : '-9deg'], opacity: [1, 1, 0] },
-      { duration: 380, easing: 'cubic-bezier(.5, 0, .9, .5)' },
-    ).finished.finally(() => leaving.remove());
-  }
-  // `detail` counts rapid clicks, so a double-click answers one connection, not two.
-  buttons.block.addEventListener('click', e => { if (e.detail < 2) decide(false); });
-  buttons.allow.addEventListener('click', e => { if (e.detail < 2) decide(true); });
-  verdict.textContent = 'Choose Allow or Block for each connection.';
-  show();
-})();
-
-/* ---------- Broken network puzzle ---------- */
-
-(() => {
-  const ICONS = {
-    laptop: '<path d="M7 9h26v18H7zM3 32h34"/>',
-    switch: '<path d="M3 13h34v14H3zM8 23v-4h4v4M16 23v-4h4v4M24 23v-4h4v4M32 18v5"/>',
-    router: '<ellipse cx="20" cy="14" rx="16" ry="7"/><path d="M4 14v12c0 9 32 9 32 0V14M14 14h12M20 10v8"/>',
-    server: '<path d="M10 4h20v32H10zM10 14h20M10 24h20M14 9h6M14 19h6M14 29h6"/>',
-  };
-  const STOPS = [
-    'The packet never left the laptop. Check how the laptop gets off its own network.',
-    'The packet stopped at the switch. Check which VLAN the laptop\'s port is on.',
-    'The packet reached the router and went no further. Check the port that goes to the server.',
-  ];
-  const fixed = new Set();
-  let open = 0;
-  const log = text => { $('#lab-log').textContent = text; };
-
-  const packet = el('i', { className: 'packet' });
-  const buttons = DEVICES.map((device, i) => {
-    const button = el('button', { type: 'button', className: 'device' });
-    button.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[device.id]}</svg>${device.name}`;
-    button.addEventListener('click', () => { open = i; render(); });
-    return button;
-  });
-  $('#topo').append(...buttons, packet);
-
-  function render() {
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === open));
-    const device = DEVICES[open];
-    $('#config-title').textContent = device.name;
-    $('#config').replaceChildren(...device.lines.map(line => {
-      const done = line.fix && fixed.has(device.id);
-      const button = el('button', { type: 'button', className: done ? 'fixed' : '', textContent: done ? line.fix : line.text });
-      button.addEventListener('click', () => {
-        if (!line.fix || done) return log(line.note);
-        fixed.add(device.id);
-        render();
-        log(line.note);
-        $('#config').children[device.lines.indexOf(line)].firstChild.focus();
-        if (pingStopsAt(fixed) === -1) ping(`${line.note}\n\n`);
-      });
-      return el('li', {}, button);
-    }));
-    $('#lab-score').textContent = fixed.size === 3 ? 'Network fixed' : `${fixed.size} of 3 fixed`;
-    $('#solve').textContent = fixed.size === 3 ? 'Break it again' : 'Show the answers';
-  }
-
-  function ping(before = '') {
-    const stop = pingStopsAt(fixed);
-    const last = stop === -1 ? 3 : stop;
-    if (!still) packet.animate(
-      [{ left: '12.5%', opacity: 1 }, { left: `${12.5 + 25 * last}%`, opacity: 1, offset: .85 }, { left: `${12.5 + 25 * last}%`, opacity: 0 }],
-      { duration: 500 + last * 350 });
-    log(before + (stop === -1
-      ? '!!!!!\nSuccess rate is 100 percent (5/5). The laptop can reach the server.'
-      : `.....\nSuccess rate is 0 percent (0/5). ${STOPS[stop]}`));
-  }
-
-  $('#ping').addEventListener('click', () => ping());
-  $('#solve').addEventListener('click', () => {
-    if (fixed.size === 3) {
-      fixed.clear();
-      log('Three settings are wrong again.');
-    } else {
-      DEVICES.forEach(d => d.lines.some(l => l.fix) && fixed.add(d.id));
-      ping('The laptop had the wrong gateway, the switch had the wrong VLAN, and the router\'s server port was turned off.\n\n');
-    }
-    render();
-  });
-  render();
-  log('Ping the server to see where the packet stops.');
+  const home = $('#family'), button = $('#lights');
+  if (!home) return;
+  const set = on => { home.classList.toggle('unlit', !on); button.textContent = on ? 'Turn the lights off' : 'Turn the lights on'; };
+  button.addEventListener('click', () => set(home.classList.contains('unlit')));
+  if (still) return;
+  set(false);
+  Promise.allSettled([...home.querySelectorAll('img')].map(img => img.decode())).then(() => setTimeout(set, 900, true));
 })();
 
 /* ---------- Piano ---------- */
 
 (() => {
+  if (!$('#piano')) return;
   let audio;
   const names = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
   function play(step, key) {
@@ -582,24 +497,24 @@ for (const dialog of document.querySelectorAll('dialog')) {
 /* ---------- Cisco-style console ---------- */
 
 (() => {
-  const dialog = $('#console'), out = $('#console-out'), input = $('#console-in');
+  const dialog = consoleDialog, out = consoleOut, input = consoleIn;
   const history = [];
   let recall = 0;
   const print = (text, tag = 'span') => {
     out.append(el(tag, { textContent: `${text}\n` }));
     out.scrollTop = out.scrollHeight;
   };
-  const table = rows => rows.map(([a, b]) => a.padEnd(18) + b).join('\n');
+  const table = rows => rows.map(([a, b]) => a.padEnd(21) + b).join('\n');
 
   const run = {
     'show version': () => `Steven Liang, high school junior, Troy High School, California
-Role: Team captain, Cisco specialist, NJROTC Cyber Commander
+Role: Cisco specialist on Runtime Terror, NJROTC Cyber Commander
 Certified: CCNA
 Next upgrade: CCNP`,
     'show running-config': () => `hostname steven
 !
 interface CyberPatriot
- description Captain of Runtime Terror, Cisco specialist
+ description Cisco specialist, Runtime Terror
 !
 interface SpaceSettlement
  description Networks and satellites for Ad Astra
@@ -611,29 +526,32 @@ interface Piano
 !
 interface Tennis
 !
+interface Family
+ description Home network
+!
 end`,
     'show inventory': () => table([
-      ['CyberPatriot 17', 'Cisco national champion, Open Division'],
-      ['CyberPatriot 18', 'Cisco national champion, All Service Division'],
-      ['CyberPatriot 18', 'National runner-up, All Service Division'],
+      ['CyberPatriot 17', 'Cisco national champions, Open Division'],
+      ['CyberPatriot 18', 'Cisco national champions, All Service Division'],
+      ['CyberPatriot 18', 'National runners-up, All Service Division'],
       ['NSS', 'First place, tied, 10th grade large group'],
       ['Cisco', 'CCNA'],
+      ['CyberPatriot 15, 16', 'Top 20, Middle School Division'],
     ]),
-    'show ip route': () => `${hops.map(h => `C    ${h.id.padEnd(10)}is directly connected, ${h.name}`).join('\n')}\n\nType ssh and a name to go there, like: ssh space`,
+    'show ip route': () => `${PAGES.map(p => `C    ${p.name.toLowerCase().padEnd(10)}is directly connected`).join('\n')}\n\nType ssh and a name to go there, like: ssh space`,
     ping: ([host = 'steven']) => `Sending 5 echos to ${host}:\n!!!!!\nSuccess rate is 100 percent (5/5)`,
-    traceroute: () => hops.map((h, i) => `${String(i + 1).padStart(2)}  ${h.id.padEnd(10)}${h.ms ? `${h.ms} ms` : '* * *'}`).join('\n'),
+    traceroute: () => PAGES.map((p, i) => `${String(i + 1).padStart(2)}  ${p.name.toLowerCase().padEnd(10)}${reached(p) ? `${reached(p)} ms` : '* * *'}`).join('\n'),
     ssh: ([to = '']) => {
-      const hop = hops.find(h => h.id === to.toLowerCase() || h.name.toLowerCase() === to.toLowerCase());
-      if (!hop) return `% Unknown host${to ? ` "${to}"` : ''}. Try show ip route for the list.`;
-      dialog.close();
-      hop.section.scrollIntoView();
-      return `Connected to ${hop.id}.`;
+      const page = PAGES.find(p => p.name.toLowerCase() === to.toLowerCase());
+      if (!page) return `% Unknown host${to ? ` "${to}"` : ''}. Try show ip route for the list.`;
+      location.href = `${page.id}.html`;
+      return `Connecting to ${to}...`;
     },
     clear: () => { out.replaceChildren(); },
     exit: () => { dialog.close(); },
   };
 
-  $('#console-form').addEventListener('submit', e => {
+  consoleForm.addEventListener('submit', e => {
     e.preventDefault();
     const line = input.value;
     input.value = '';
@@ -656,9 +574,32 @@ end`,
     input.value = history[recall] ?? '';
   });
   print('This works like a Cisco device. Type ? for the commands.\nShort forms work too: try sh ver, or sh inv.');
-  for (const id of ['#open-console', '#open-console-2']) {
-    $(id).addEventListener('click', () => { dialog.showModal(); input.focus(); });
+  for (const button of document.querySelectorAll('#open-console, #open-console-2')) {
+    button.addEventListener('click', () => { dialog.showModal(); input.focus(); });
   }
+})();
+
+/* ---------- Skills: slide along the row of devices ---------- */
+
+const route = (() => {
+  const section = $('#route'), picture = $('#route-picture');
+  if (!section) return;
+  const steps = [...section.querySelectorAll('.step')];
+  const RANGES = [[-1, .13], [.18, .33], [.42, .53], [.61, .72], [.8, 2]]; // when each caption shows
+  const STOPS = [[0, .122], [.33, .122], [.42, .379], [.53, .379], [.61, .625], [.72, .625], [.8, .872], [1, .872]]; // scroll position, then the part of the picture to centre
+  let room = 0, wide = 0;
+  return {
+    resize() { wide = picture.offsetWidth; room = innerWidth - wide; },
+    update() {
+      if (still) return;
+      const p = clamp((scrollY - section.offsetTop) / (section.offsetHeight - innerHeight));
+      const i = Math.max(1, STOPS.findIndex(([at]) => at >= p)), [from, a] = STOPS[i - 1], [to, b] = STOPS[i];
+      const t = (p - from) / (to - from), centre = lerp(a, b, t * t * (3 - 2 * t));
+      const x = clamp(innerWidth * (innerWidth > innerHeight ? .64 : .5) - centre * wide, room, 0); // never shows the picture's own edge
+      picture.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      steps.forEach((s, n) => s.style.setProperty('--o', clamp(1 + Math.min(p - RANGES[n][0], RANGES[n][1] - p) / .035)));
+    },
+  };
 })();
 
 /* ---------- One frame per scroll, none while idle ---------- */
@@ -667,26 +608,35 @@ const duration = ms => {
   const s = Math.round(ms / 1000), m = Math.floor(s / 60);
   return (m ? `${m} min ${s % 60} s` : `${s} s`).replaceAll(' ', '\u00a0'); // never split a time across lines
 };
-const space = $('#space');
-let rising = still ? [] : [...document.querySelectorAll('main h2')].filter(h => !h.closest('.plug, .brief'));
+const space = $('#space'), years = $('#years');
+years?.classList.add('timed');
+let rising = still ? [] : [...document.querySelectorAll('main :is(h1, h2)')].filter(h => !h.closest('.hero, .plug, .brief, .reel-note, .win'));
 for (const h of rising) h.classList.add('rise');
 let queued = false;
 function frame() {
   queued = false;
-  updateHop();
-  cipher.update();
-  plug.update();
+  updateTheme();
+  cipher?.update();
+  plug?.update();
+  route?.update();
   spins.update();
-  reel.update();
+  reel?.update();
   rising = rising.filter(h => {
     const r = h.getBoundingClientRect(), seen = r.top - r.height < innerHeight * .9; // it waits one height lower than its place
     if (seen) h.classList.add('in');
     return !seen;
   });
-  if (!still) space.style.setProperty('--p', clamp((scrollY - space.offsetTop + innerHeight) / space.offsetHeight));
-  if (document.documentElement.scrollHeight - scrollY - innerHeight < 24 && !$('#arrival').textContent) {
-    $('#arrival').textContent = `You reached me in ${hops.filter(h => h.ms).length} hops and ${duration(performance.now())}.`;
+  if (years) {
+    // The cable grows down the timeline to the middle of the screen, and each year lights up as it gets there.
+    const box = years.getBoundingClientRect(), reached = innerHeight * .62 - box.top;
+    years.style.setProperty('--p', still ? 1 : clamp(reached / box.height));
+    for (const li of years.children) li.classList.toggle('on', still || li.offsetTop + 60 < reached);
   }
+  if (!still && space) space.style.setProperty('--p', clamp((scrollY - space.offsetTop + innerHeight) / space.offsetHeight));
+}
+if ($('#arrival')) {
+  const count = Object.values(visit.hops).filter(ms => ms <= reached(PAGES[here])).length;
+  $('#arrival').textContent = `You reached me in ${count} ${count === 1 ? 'hop' : 'hops'} and ${duration(reached(PAGES[here]))}.`;
 }
 function queue() {
   if (!queued) { queued = true; requestAnimationFrame(frame); }
@@ -694,10 +644,13 @@ function queue() {
 let width = 0;
 function relayout() {
   if (innerWidth !== width) { width = innerWidth; drawTraces(); } // a phone's address bar changes only the height
-  plug.resize();
-  reel.resize();
+  plug?.resize();
+  route?.resize();
+  reel?.resize();
   queue();
 }
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', relayout);
-document.fonts.ready.then(() => { cipher.measure(); relayout(); frame(); });
+const start = () => { cipher?.measure(); relayout(); frame(); };
+document.fonts.ready.then(start);
+setTimeout(start, 1200); // headings wait for start, so slow fonts must not keep them hidden

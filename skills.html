@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills, Steven Liang</title>
+  <meta name="description" content="Steven Liang's skills in networks and security, from switching and routing to Windows defense.">
+  <meta name="theme-color" content="#0b0d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://s1evenl.github.io/skills.html">
+  <meta property="og:title" content="Skills, Steven Liang">
+  <meta property="og:description" content="Steven Liang's skills in networks and security, from switching and routing to Windows defense.">
+  <meta property="og:image" content="https://s1evenl.github.io/images/share.png">
+  <meta property="og:image:alt" content="Steven Liang in large letters behind a clear network connector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4b0a' d='M2 10h6V6h4V2h8v4h4v4h6v20H2z'/%3E%3Cpath stroke='%230c0e10' stroke-width='2' d='M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="night">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
+    </a>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-solid" id="open-console" aria-haspopup="dialog">Console</button>
+      <button type="button" class="btn btn-menu" id="open-trace" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The picture is four devices side by side. script.js slides it so each one lines up with its caption. -->
+    <section id="route" class="plug route" data-theme="night">
+      <div class="plug-stage">
+        <picture>
+          <source media="(max-width: 760px)" srcset="images/render/skills-s.webp">
+          <img id="route-picture" src="images/render/skills.webp" width="5120" height="1280" alt="A laptop, a network switch, a router and a server in a row, joined by one orange cable">
+        </picture>
+        <div class="plug-text">
+          <div class="step">
+            <h1>Skills</h1>
+            <p>Follow a packet from one end of a network to the other. This is what I do at each stop.</p>
+          </div>
+          <div class="step">
+            <h2>Endpoints</h2>
+            <p>Windows defense. At nationals I secure machines while professional red teamers attack them.</p>
+          </div>
+          <div class="step">
+            <h2>Switching</h2>
+            <p>VLANs, trunks and port settings that keep each group of users on its own network.</p>
+          </div>
+          <div class="step">
+            <h2>Routing</h2>
+            <p>Addressing, subnets, routing and access lists. Then finding the one line that's wrong.</p>
+          </div>
+          <div class="step">
+            <h2>Security</h2>
+            <p>Hardening systems, and reading packets to see what is really going on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="certs" data-theme="day">
+      <h2>Certified, and still studying</h2>
+      <dl>
+        <div><dt>CCNA</dt><dd>Cisco Certified Network Associate. Earned in high school.</dd></div>
+        <div class="studying"><dt>CCNP</dt><dd>Cisco's professional-level certification. I'm studying for it now.</dd></div>
+      </dl>
+    </section>
+
+    <section id="also" class="also" data-theme="orange">
+      <h2>Beyond the network</h2>
+      <ul>
+        <li>Computer hardware</li>
+        <li>Java, the basics</li>
+        <li>Python, the basics</li>
+        <li><a href="space.html">Technical design, from Ad Astra</a></li>
+      </ul>
+    </section>
+
+    <a class="next" href="life.html"><span>Next hop</span> <b>Life</b></a>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

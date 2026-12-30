@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life, Steven Liang</title>
+  <meta name="description" content="NJROTC, Cyber4Youth, tennis and a piano you can play.">
+  <meta name="theme-color" content="#e9ecec">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://s1evenl.github.io/life.html">
+  <meta property="og:title" content="Life, Steven Liang">
+  <meta property="og:description" content="NJROTC, Cyber4Youth, tennis and a piano you can play.">
+  <meta property="og:image" content="https://s1evenl.github.io/images/share.png">
+  <meta property="og:image:alt" content="Steven Liang in large letters behind a clear network connector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4b0a' d='M2 10h6V6h4V2h8v4h4v4h6v20H2z'/%3E%3Cpath stroke='%230c0e10' stroke-width='2' d='M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="day">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
+    </a>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-solid" id="open-console" aria-haspopup="dialog">Console</button>
+      <button type="button" class="btn btn-menu" id="open-trace" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="photos" class="reel" data-theme="day">
+      <div class="reel-stage">
+        <div class="reel-track" id="reel">
+          <h1>On and off the network</h1>
+          <div class="reel-note" style="--y:14">
+            <h2>Cyber Commander, Troy NJROTC</h2>
+            <p><b class="big">450+</b> cadets are in the unit. I run every cyber event in it.</p>
+          </div>
+          <figure style="--w:72;--y:8"><img data-photo="njrotc.jpg" src="images/render/ph-coil.webp" width="1500" height="1000" alt="A bundle of orange, white, blue and black network cables" loading="lazy"><figcaption>Troy NJROTC</figcaption></figure>
+          <figure class="tall" style="--w:42;--y:4"><img data-photo="tennis.jpg" src="images/render/ph-tennis.webp" width="1000" height="1250" alt="A tennis ball beside a white court line" loading="lazy"><figcaption>I play tennis</figcaption></figure>
+          <div class="reel-note" style="--y:42">
+            <h2>Founder, Cyber4Youth</h2>
+            <p>I started it in 2026, and I'm still building it.</p>
+          </div>
+          <figure style="--w:66;--y:12"><img data-photo="piano.jpg" src="images/render/ph-piano.webp" width="1500" height="1000" alt="Piano keys, close up" loading="lazy"><figcaption>And piano</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="offline" data-theme="orange">
+      <div class="split-head">
+        <h2>I play piano. You try.</h2>
+        <ul class="langs">
+          <li><b>Hello</b> English, fluent</li>
+          <li><b lang="zh">你好</b> Chinese, fluent</li>
+          <li><b lang="es">Hola</b> Spanish, basic</li>
+        </ul>
+      </div>
+      <div class="piano" id="piano" role="group" aria-label="Playable piano"></div>
+    </section>
+
+    <a class="next" href="family.html"><span>Next hop</span> <b>Family</b></a>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

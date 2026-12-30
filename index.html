@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Photos: save a file with the name below in the images/ folder and it replaces the 3D stand-in. No code change needed.
-    images/nationals.jpg    CyberPatriot nationals (landscape)
-    images/team.jpg         Runtime Terror, your team (portrait)
-    images/awards.jpg       your awards (landscape)
-    images/tennis.jpg       tennis (portrait)
+  Pages: index (home), team, wins, space, skills, life, family, contact. The menu list is PAGES in logic.js.
+  Photos: save a file with the name below in the images/ folder and it replaces the stand-in. No code change needed.
+    team.html     images/team-17.jpg, team-18.jpg, team-19.jpg   each season's team (landscape)
+    wins.html     images/awards.jpg                              your awards (landscape)
+    space.html    images/isdc.jpg                                presenting Ad Astra (landscape)
+    life.html     images/njrotc.jpg (landscape), images/tennis.jpg (portrait), images/piano.jpg (landscape)
+    family.html   images/family.jpg (landscape), images/family-1.jpg to family-4.jpg (portrait)
   The 3D pictures live in images/render/. images/share.png is what people see when you send them the link.
-  Email: search for "EMAIL" near the bottom of this file.
+  Anything with class="blank" is a gap for Steven to fill in. It shows on this computer and stays hidden on the public site.
 -->
 <html lang="en">
 <head>
@@ -18,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://s1evenl.github.io/">
   <meta property="og:title" content="Steven Liang, networks and security">
-  <meta property="og:description" content="I build, secure and fix computer networks.">
+  <meta property="og:description" content="Steven Liang is a high school student who builds, secures and fixes computer networks.">
   <meta property="og:image" content="https://s1evenl.github.io/images/share.png">
   <meta property="og:image:alt" content="Steven Liang in large letters behind a clear network connector">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,11 +31,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="day">
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <svg id="traces" aria-hidden="true"></svg>
 
   <header class="bar">
-    <a class="mark" href="#top" aria-label="Steven Liang, back to top">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
     </a>
     <div class="bar-actions">
@@ -42,8 +44,8 @@
     </div>
   </header>
 
-  <main>
-    <section id="top" class="hero" data-theme="day" data-hop="Home">
+  <main id="main">
+    <section id="top" class="hero" data-theme="day">
       <h1 id="name"><span>Steven</span> <span>Liang</span></h1>
       <picture>
         <source media="(max-width: 760px)" srcset="images/render/hero-day-s.webp">
@@ -52,12 +54,20 @@
       <canvas id="reveal" aria-hidden="true"></canvas>
       <div class="hero-foot">
         <p class="hero-intro">I'm a high school junior in California. I build, secure and fix computer networks.</p>
-        <button type="button" class="btn" id="power" aria-pressed="false">Power it on</button>
+        <button type="button" class="btn" id="power">Power it on</button>
       </div>
     </section>
 
-    <section id="about" data-theme="night" data-hop="About">
-      <p class="cipher" id="cipher">Give me a broken network and a countdown. I'll find what's wrong before the clock runs out.</p>
+    <section id="facts" class="facts" data-theme="orange">
+      <ul class="season-links">
+        <li><a href="team.html"><b>2</b> <span>national Cisco titles with my CyberPatriot team</span></a></li>
+        <li><a href="skills.html#tools"><b>CCNA</b> <span>certified in high school</span></a></li>
+        <li><a href="life.html"><b>450+</b> <span>cadets in the unit where I'm Cyber Commander</span></a></li>
+      </ul>
+    </section>
+
+    <section id="about" data-theme="night">
+      <p class="cipher" id="cipher">At nationals, professional red teamers attack our machines. I configure the network and hunt down the faults.</p>
       <p class="cipher-key" id="cipher-key" aria-hidden="true"></p>
       <div class="brief">
         <div>
@@ -71,163 +81,48 @@
       </div>
     </section>
 
-    <section id="compete" class="plug" data-theme="night" data-hop="Compete">
-      <div class="plug-stage">
-        <canvas id="plug" role="img" aria-label="An orange network cable flies into a switch port. When it clicks in, the port lights turn green."></canvas>
-        <div class="plug-text">
-          <div class="step">
-            <h2>CyberPatriot</h2>
-            <p>A national cyber defense competition for students. I've competed since 2022, mostly as my team's Cisco specialist.</p>
+    <section id="path" class="path" data-theme="night">
+      <h2>How I got here</h2>
+      <ol id="years">
+        <li>
+          <b>2022</b>
+          <div><h3>Season 15</h3><p>I compete in CyberPatriot, in the Middle School Division.</p></div>
+        </li>
+        <li>
+          <b>2024</b>
+          <div><h3>Top 20, twice</h3><p>Seasons 15 and 16 both end in the top 20.</p></div>
+        </li>
+        <li>
+          <b>2025</b>
+          <div><h3>National champions</h3><p>Runtime Terror wins the Cisco Networking Challenge in the Open Division.</p><p><a href="team.html#season-17">See season 17</a></p></div>
+        </li>
+        <li>
+          <b>2026</b>
+          <div>
+            <h3>National champions again</h3><p>A new line-up wins the Cisco challenge in the All Service Division, and finishes second overall.</p><p><a href="team.html#season-18">See season 18</a></p>
+            <h3>Ad Astra</h3><p>Our space settlement ties for first place, and I present it at the International Space Development Conference.</p><p><a href="space.html">See the settlement</a></p>
           </div>
-          <div class="step">
-            <h2>Runtime Terror</h2>
-            <p>That's our team. I configure networks and hunt down faults. At nationals I also defend Windows machines while professional red teamers attack them.</p>
-          </div>
-          <div class="step">
-            <h2>Link up</h2>
-            <p>Two national Cisco titles in two years, in two different divisions.</p>
-          </div>
-        </div>
-      </div>
+        </li>
+        <li>
+          <b>Now</b>
+          <div><h3>Season 19</h3><p>Another new line-up. Between rounds I study for the CCNP and build Cyber4Youth.</p><p><a href="team.html#season-19">See this season</a></p></div>
+        </li>
+      </ol>
     </section>
 
-    <section id="wins" data-theme="night" data-hop="Wins">
-      <div class="split-head">
-        <h2>Wins</h2>
-        <p>Every one gets its own connector.</p>
-      </div>
-      <ul class="wins">
-        <li><div class="spin" data-finish="gold"><img src="images/render/win-gold.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>Cisco national champion</h3><p>CyberPatriot 17, Open Division</p></div></li>
-        <li><div class="spin" data-finish="black"><img src="images/render/win-black.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>Cisco national champion</h3><p>CyberPatriot 18, All Service Division</p></div></li>
-        <li><div class="spin" data-finish="chrome"><img src="images/render/win-chrome.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>National runner-up</h3><p>CyberPatriot 18, All Service Division</p></div></li>
-        <li><div class="spin" data-finish="stars"><img src="images/render/win-stars.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>First place, tied</h3><p>NSS Space Settlement Contest, 10th grade large group</p></div></li>
-        <li><div class="spin" data-finish="ice"><img src="images/render/win-ice.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>CCNA</h3><p>Cisco Certified Network Associate</p></div></li>
-        <li><div class="spin" data-finish="teal"><img src="images/render/win-teal.webp" width="900" height="900" alt="" loading="lazy"></div><div class="win"><h3>Top 20</h3><p>CyberPatriot 15 and 16, Middle School Division</p></div></li>
+    <section id="pages" class="doors" data-theme="day">
+      <h2>Pick a route</h2>
+      <ul>
+        <li><a href="team.html"><img src="images/render/season-18.webp" alt="" loading="lazy"><b>Team</b> <span>Runtime Terror, season by season</span></a></li>
+        <li><a href="wins.html"><img class="whole" src="images/render/win-gold.webp" alt="" loading="lazy"><b>Wins</b> <span>Six results, six connectors</span></a></li>
+        <li><a href="space.html"><img src="images/render/space.webp" alt="" loading="lazy"><b>Space</b> <span>Ad Astra, our space settlement</span></a></li>
+        <li><a href="skills.html"><img style="object-position: 72% 50%" src="images/render/skills-s.webp" alt="" loading="lazy"><b>Skills</b> <span>What I do at each stop on a network</span></a></li>
+        <li><a href="life.html"><img style="object-position: 50% 32%" src="images/render/ph-piano.webp" alt="" loading="lazy"><b>Life</b> <span>NJROTC, tennis and piano</span></a></li>
+        <li><a href="family.html"><img style="object-position: 50% 62%" src="images/render/house.webp" alt="" loading="lazy"><b>Family</b> <span>My home network</span></a></li>
+        <li><a href="contact.html"><img src="images/render/hero-night-s.webp" alt="" loading="lazy"><b>Contact</b> <span>Open a connection</span></a></li>
       </ul>
     </section>
-
-    <section id="defend" data-theme="day" data-hop="Defend">
-      <div class="split-head">
-        <h2>Your turn on defense</h2>
-        <p>You're guarding a school's web server. Anyone may open its website. Only the admin, at <code>192.168.99.5</code>, may control it with Remote Desktop. Everything else is suspicious.</p>
-      </div>
-      <div class="gate" id="gate">
-        <button type="button" class="gate-choice gate-block" id="gate-block">Block</button>
-        <div class="gate-middle" id="gate-middle"></div>
-        <button type="button" class="gate-choice gate-allow" id="gate-allow">Allow</button>
-        <ol class="gate-marks" id="gate-marks"></ol>
-        <p class="gate-verdict" id="gate-verdict" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section id="space" class="space" data-theme="night" data-hop="Space">
-      <div class="space-stage">
-        <img src="images/render/space.webp" alt="A ring-shaped space settlement with lit windows, linked by orange beams to satellites above a planet" loading="lazy">
-        <div class="space-text">
-          <h2>Ad Astra</h2>
-          <p>My team designed a space settlement for the National Space Society's contest. I designed its industrial networks and its satellite system.</p>
-          <p>Then I presented it at the International Space Development Conference, to more than 50 people, including PhDs and astronauts.</p>
-          <p class="fine">This picture is a 3D illustration made for this site, not the team's own design.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="lab" data-theme="night" data-hop="Fix it">
-      <div class="split-head">
-        <h2>Fix this network</h2>
-        <p>This is the kind of problem I solve in competition. The laptop can't reach the server because three settings are wrong. Open a device, then choose the line you think is broken.</p>
-      </div>
-      <div class="lab">
-        <div class="topo" id="topo"></div>
-        <div class="lab-body">
-          <div class="config">
-            <h3 id="config-title"></h3>
-            <ol id="config"></ol>
-          </div>
-          <div class="lab-side">
-            <p class="lab-score" id="lab-score"></p>
-            <p class="lab-log" id="lab-log" aria-live="polite"></p>
-            <div class="lab-actions">
-              <button type="button" class="btn btn-solid" id="ping">Ping the server</button>
-              <button type="button" class="btn" id="solve">Show the answers</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <noscript><p>The puzzle needs JavaScript.</p></noscript>
-    </section>
-
-    <section id="photos" class="reel" data-theme="day" data-hop="Photos">
-      <div class="reel-stage">
-        <div class="reel-track" id="reel">
-          <h2>On and off the network</h2>
-          <figure style="--w:62;--y:6"><img data-photo="nationals.jpg" src="images/render/ph-macro.webp" width="1500" height="1000" alt="Gold contacts of a network connector, close up" loading="lazy"><figcaption>CyberPatriot nationals</figcaption></figure>
-          <figure class="tall" style="--w:32;--y:26"><img data-photo="team.jpg" src="images/render/ph-wires.webp" width="1000" height="1250" alt="Coloured wires inside a clear connector" loading="lazy"><figcaption>Runtime Terror</figcaption></figure>
-          <div class="reel-note" style="--y:14">
-            <h3>Cyber Commander, Troy NJROTC</h3>
-            <p>I run every cyber event in a unit of more than 450 cadets.</p>
-          </div>
-          <figure style="--w:72;--y:10"><img data-photo="awards.jpg" src="images/render/ph-coil.webp" width="1500" height="1000" alt="A bundle of orange, white, blue and black network cables" loading="lazy"><figcaption>Awards</figcaption></figure>
-          <div class="reel-note" style="--y:42">
-            <h3>Founder, Cyber4Youth</h3>
-            <p>I started it in 2026, and I'm still building it.</p>
-          </div>
-          <figure class="tall" style="--w:42;--y:4"><img data-photo="tennis.jpg" src="images/render/ph-tennis.webp" width="1000" height="1250" alt="A tennis ball beside a white court line" loading="lazy"><figcaption>I also play tennis</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="offline" data-theme="orange" data-hop="Piano">
-      <div class="split-head">
-        <h2>I play piano. You try.</h2>
-        <ul class="langs">
-          <li><b>Hello</b> English, fluent</li>
-          <li><b lang="zh">你好</b> Chinese, fluent</li>
-          <li><b lang="es">Hola</b> Spanish, basic</li>
-        </ul>
-      </div>
-      <div class="piano" id="piano" role="group" aria-label="Playable piano"></div>
-    </section>
-
-    <section id="contact" data-theme="night" data-hop="Connect">
-      <picture>
-        <source media="(max-width: 760px)" srcset="images/render/hero-night-s.webp">
-        <img class="contact-art" src="images/render/hero-night.webp" alt="">
-      </picture>
-      <h2>Open a connection</h2>
-      <div class="contact-text">
-        <ul class="links">
-          <!-- EMAIL: remove the comment marks on the next line and put in your address.
-          <li><a href="mailto:you@example.com">you@example.com</a></li>
-          -->
-          <li><a href="https://github.com/s1evenl">github.com/s1evenl</a></li>
-        </ul>
-        <button type="button" class="btn btn-solid" id="open-console-2" aria-haspopup="dialog">Open the console</button>
-        <p class="arrival" id="arrival"></p>
-      </div>
-    </section>
   </main>
-
-  <dialog id="trace" class="trace" aria-labelledby="trace-title">
-    <div class="dialog-head">
-      <h2 id="trace-title">Tracing the route to Steven</h2>
-      <form method="dialog"><button class="btn">Close</button></form>
-    </div>
-    <ol id="trace-list"></ol>
-    <p>Times are how long you took to reach each hop. Stars mean no reply yet.</p>
-  </dialog>
-
-  <dialog id="console" class="console" aria-labelledby="console-title">
-    <div class="dialog-head">
-      <h2 id="console-title">Console</h2>
-      <form method="dialog"><button class="btn">Close</button></form>
-    </div>
-    <div id="console-out" class="console-out" role="log" tabindex="0" aria-label="Console output"></div>
-    <form id="console-form" class="console-form">
-      <label for="console-in">steven#</label>
-      <input id="console-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
-    </form>
-  </dialog>
 
   <script src="logic.js"></script>
   <script src="script.js"></script>

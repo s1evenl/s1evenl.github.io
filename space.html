@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Astra, Steven Liang</title>
+  <meta name="description" content="Ad Astra is a space settlement design that tied for first place in the National Space Society's contest.">
+  <meta name="theme-color" content="#0b0d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://s1evenl.github.io/space.html">
+  <meta property="og:title" content="Ad Astra, Steven Liang">
+  <meta property="og:description" content="Ad Astra is a space settlement design that tied for first place in the National Space Society's contest.">
+  <meta property="og:image" content="https://s1evenl.github.io/images/share-space.jpg">
+  <meta property="og:image:alt" content="A ring-shaped space settlement">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4b0a' d='M2 10h6V6h4V2h8v4h4v4h6v20H2z'/%3E%3Cpath stroke='%230c0e10' stroke-width='2' d='M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="night">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
+    </a>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-solid" id="open-console" aria-haspopup="dialog">Console</button>
+      <button type="button" class="btn btn-menu" id="open-trace" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="space" class="space" data-theme="night">
+      <div class="space-stage">
+        <img src="images/render/space.webp" alt="A ring-shaped space settlement with lit windows, linked by orange beams to satellites above a planet">
+        <div class="space-text">
+          <h1>Ad Astra</h1>
+          <p>My team designed a space settlement for the National Space Society's contest. We tied for first place in the 10th grade large group.</p>
+          <p class="fine">This picture is a 3D illustration made for this site, not the team's own design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="astra" data-theme="day">
+      <div class="story">
+        <div>
+          <h2>Networks and satellites</h2>
+          <p>I designed the settlement's industrial networks and its satellite system.</p>
+          <h2>On stage</h2>
+          <p><b class="big">50+</b> people heard me present Ad Astra at the International Space Development Conference, including PhDs and astronauts.</p>
+        </div>
+        <figure><img data-photo="isdc.jpg" src="images/render/hero-night-s.webp" width="1500" height="1000" alt="A clear network connector glowing in the dark" loading="lazy"><figcaption>Presenting Ad Astra</figcaption></figure>
+      </div>
+    </section>
+
+    <a class="next" href="skills.html"><span>Next hop</span> <b>Skills</b></a>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
