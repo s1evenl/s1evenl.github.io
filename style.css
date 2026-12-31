@@ -166,7 +166,7 @@ section { position: relative; padding: clamp(6rem, 15vh, 10rem) var(--edge); }
 .reel h1 { width: 5.2em; align-self: center; margin-bottom: 13svh; margin-right: 3svh; }
 .reel figure { flex: none; width: calc(var(--w) * 1svh); margin-top: calc(var(--y) * 1svh); }
 .reel img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%; border-radius: 6px; }
-.reel .tall img { aspect-ratio: 4 / 5; }
+.reel .wide img { aspect-ratio: 16 / 9; }
 .reel-note { flex: none; width: 22rem; margin-top: calc(var(--y) * 1svh); }
 .reel-note h2 { font-size: 1.9rem; line-height: 1; }
 .reel-note p { margin-top: .9rem; color: var(--soft); }
@@ -281,7 +281,7 @@ figcaption { margin-top: .7rem; font-size: 1rem; }
 figcaption code { display: block; color: var(--soft); font-size: .8rem; }
 .live figcaption code { display: none; }
 /* On the public site a stand-in picture must not claim to be the real photo. */
-.live :is(.season, .story, .reel) img:not([data-photo="tennis.jpg"], [data-photo="piano.jpg"]) + figcaption:has(code), .live #awards:has(code) { display: none; }
+.live :is(.season, .story, .reel) img:not([data-photo="piano.jpg"]) + figcaption:has(code), .live #awards:has(code) { display: none; }
 .live #people:not(:has(li:not(.blank))) { display: none; }
 .panel { margin: 9vh calc(-1 * var(--edge)) 0; }
 .panel { position: relative; }
