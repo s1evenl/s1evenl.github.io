@@ -1,7 +1,7 @@
 // Run with: node logic.test.js
 const assert = require('node:assert');
 const fs = require('node:fs');
-const { PAGES, pageAt, caesar, parseCommand } = require('./logic.js');
+const { PAGES, pageAt, mapXY, caesar, parseCommand } = require('./logic.js');
 
 assert.equal(caesar('Xyz, ok.', 3), 'Abc, rn.');
 assert.equal(caesar(caesar('Hello', 13), 13), 'Hello');
@@ -25,6 +25,9 @@ assert.equal(pageAt('/wins.html'), pageAt('/wins'));
 assert.equal(PAGES[pageAt('/Users/me/site/family.html')].id, 'family');
 assert.equal(pageAt('/unknown'), -1);
 
+assert.deepEqual(mapXY(0, 0).map(Math.round), [500, 500]);
+assert.ok(mapXY(121.47, 31.23)[0] > mapXY(-73.98, 40.75)[0] && mapXY(0, 50)[1] < mapXY(0, 10)[1]); // east is right, north is up
+
 // Every page exists, and everything it links to or loads exists too, down to the #section.
 const read = file => fs.readFileSync(`${__dirname}/${file}`, 'utf8');
 const files = fs.readdirSync(__dirname).filter(f => f.endsWith('.html'));
@@ -38,5 +41,11 @@ for (const file of files) {
     if (hash) assert.ok(read(path || file).includes(`id="${hash}"`), `${file} points to ${link}, which does not exist`);
   }
 }
+
+// The big link at the foot of each page goes to the next page in the menu.
+PAGES.slice(1, -1).forEach((page, i) => {
+  const next = PAGES[i + 2];
+  assert.ok(read(`${page.id}.html`).includes(`<a class="next" href="${next.id}.html"><span>Next hop</span> <b>${next.name}</b></a>`), `${page.id}.html should lead to ${next.name}`);
+});
 
 console.log('logic ok');

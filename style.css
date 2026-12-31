@@ -166,7 +166,10 @@ section { position: relative; padding: clamp(6rem, 15vh, 10rem) var(--edge); }
 .reel h1 { width: 5.2em; align-self: center; margin-bottom: 13svh; margin-right: 3svh; }
 .reel figure { flex: none; width: calc(var(--w) * 1svh); margin-top: calc(var(--y) * 1svh); }
 .reel img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%; border-radius: 6px; }
-.reel .wide img { aspect-ratio: 16 / 9; }
+.reel .tall img { aspect-ratio: 3 / 4; }
+.reel-pair { flex: none; display: grid; align-content: start; gap: 1.6svh; width: calc(var(--w) * 1svh); margin-top: calc(var(--y) * 1svh); }
+.reel .reel-pair figure { width: 100%; margin: 0; }
+.reel-pair img { aspect-ratio: 4 / 3; }
 .reel-note { flex: none; width: 22rem; margin-top: calc(var(--y) * 1svh); }
 .reel-note h2 { font-size: 1.9rem; line-height: 1; }
 .reel-note p { margin-top: .9rem; color: var(--soft); }
@@ -272,6 +275,8 @@ section { position: relative; padding: clamp(6rem, 15vh, 10rem) var(--edge); }
 .season-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem 6vw; align-items: end; }
 .season h2 { font-size: clamp(9rem, 27vw, 27rem); line-height: .78; letter-spacing: -.06em; margin-left: -.03em; }
 .season h2 small { display: block; font-size: 1.5rem; line-height: 1; letter-spacing: -.02em; margin: 0 0 1.4rem .35rem; }
+.season .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.season .pair img { aspect-ratio: 2 / 3; }
 .season-when { margin-top: 1.6rem; font: 400 1.5rem/1.15 var(--wide); letter-spacing: -.02em; }
 .season dl { display: grid; gap: .6rem; margin-top: 1.4rem; max-width: 34rem; }
 .season dl div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
@@ -281,7 +286,7 @@ figcaption { margin-top: .7rem; font-size: 1rem; }
 figcaption code { display: block; color: var(--soft); font-size: .8rem; }
 .live figcaption code { display: none; }
 /* On the public site a stand-in picture must not claim to be the real photo. */
-.live :is(.season, .story, .reel) img:not([data-photo="piano.jpg"]) + figcaption:has(code), .live #awards:has(code) { display: none; }
+.live :is(.season, .story, .reel) img:not([data-photo="piano.jpg"]) + figcaption:has(code) { display: none; }
 .live #people:not(:has(li:not(.blank))) { display: none; }
 .panel { margin: 9vh calc(-1 * var(--edge)) 0; }
 .panel { position: relative; }
@@ -316,6 +321,11 @@ figcaption code { display: block; color: var(--soft); font-size: .8rem; }
 .story p + h2 { margin-top: 3.5rem; }
 .story p { max-width: 30rem; }
 .story img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--night); }
+.story + .story { margin-top: clamp(6rem, 16vh, 10rem); }
+.stage { margin-top: clamp(6rem, 16vh, 10rem); }
+.stage .wide-photo { margin-top: 3rem; }
+.stage + .story { margin-top: clamp(6rem, 16vh, 10rem); }
+.rocket img { aspect-ratio: 2 / 3; max-height: 94vh; object-position: 50% 100%; }
 .wide-photo img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 6px; }
 
 /* Family */
@@ -335,6 +345,88 @@ figcaption code { display: block; color: var(--soft); font-size: .8rem; }
 .people img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px 8px 2rem 8px; corner-bottom-right-shape: bevel; background: #0f1214; }
 .people li:nth-child(even) { margin-top: 5rem; }
 .people b { display: block; font: 400 1.5rem/1.1 var(--wide); letter-spacing: -.02em; margin-bottom: .35rem; }
+
+/* Tennis: the court is drawn on the site's own orange, so the words sit straight on the clay */
+.court { height: 520vh; }
+.court .plug-stage { background: var(--orange); }
+.court canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.court .plug-stage::after { background: linear-gradient(62deg, #ff4b0a 18%, #ff4b0a00 42%); }
+.court .plug-text { left: var(--edge); right: auto; width: min(38vw, 36rem); color: var(--night); }
+.court .step p { color: var(--night); }
+.still .court .plug-stage { height: auto; }
+.still .court .plug-text { margin-inline: var(--edge); }
+.still .court canvas { left: 5%; }
+@media (max-width: 1100px) {
+  .still .court .plug-stage::after { background: none; }
+  .still .court canvas { left: 0; height: 90vh; }
+  .still .court .plug-text { padding-top: 58vh; }
+}
+.wide-photo .whole-team { aspect-ratio: 16 / 9; }
+
+/* The five steps go down from the first place, and the numbers under them line up. */
+/* While you hover over a player, script.js breaks the portrait into pieces that flow off and leave the clip running in its frame. */
+.watch { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 8px 8px 2rem 8px; corner-bottom-right-shape: bevel; }
+.watch img { display: block; }
+.watch video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; corner-bottom-right-shape: bevel; visibility: hidden; }
+.players { overflow-x: clip; }
+.players li:nth-child(5) video { object-position: 62% 50%; } /* he slides across the frame */
+.watch canvas { position: absolute; z-index: 2; pointer-events: none; }
+.flowing .watch img { opacity: 0; }
+.flowing .watch video { visibility: visible; }
+.players h3 { transition: color .3s; }
+.flowing h3 { color: var(--orange); }
+.players ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; align-items: end; margin-top: 7vh; counter-reset: place; }
+.players li { counter-increment: place; }
+.players li::before { content: counter(place); display: block; font: 400 clamp(3rem, 6vw, 5.6rem)/.8 var(--wide); letter-spacing: -.05em; margin-bottom: .8rem; }
+.players li:first-child::before { color: var(--orange); }
+.players img { width: 100%; height: clamp(15rem, calc(31vw - var(--down, 0) * 2.6vw), 34rem); object-fit: cover; object-position: 50% 0; border-radius: 8px 8px 2rem 8px; corner-bottom-right-shape: bevel; background: #0f1214; }
+.players li:nth-child(2) { --down: 1; } .players li:nth-child(3) { --down: 2; } .players li:nth-child(4) { --down: 3; } .players li:nth-child(5) { --down: 4; }
+.players h3 { margin-top: 1.2rem; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1; }
+.players dl { margin-top: 1.1rem; }
+.players dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .5rem; border-top: 1px solid var(--line); }
+.players dt { color: var(--soft); font-size: 1rem; }
+.players dd { font: 400 1.35rem/1 var(--wide); letter-spacing: -.02em; }
+.players .run { display: block; min-height: 7.4rem; }
+.players .run dd { margin-top: .35rem; font: 400 1.0625rem/1.35 var(--body); letter-spacing: 0; }
+.players li p { min-height: 5.4rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.35; }
+.credits { margin-top: 3rem; max-width: 62rem; color: var(--soft); font-size: .875rem; }
+
+/* Places: the map stays while the photos pass on the right */
+.places { padding: 0; }
+.map-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--night); }
+.map-stage canvas { width: 100%; height: 100%; }
+.pin { position: absolute; left: 0; top: 0; color: #eef1f0; text-decoration: none; }
+.pin svg { position: absolute; left: -11px; top: -29px; width: 22px; overflow: visible; fill: #eef1f0; transform-origin: 50% 100%; transition: scale .5s var(--out), fill .3s; }
+.pin circle { fill: var(--night); }
+.pin b { position: absolute; left: 17px; top: -27px; font: 400 1rem/1 var(--wide); letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 1px 8px #0b0d0f; }
+.pin:hover svg { fill: var(--orange); }
+.pin.on { z-index: 1; }
+.pin.on svg { fill: var(--orange); scale: 1.9; }
+.pin.on b { left: 28px; top: -46px; font-size: 1.5rem; }
+.pin[data-city="nanjing"] b { left: auto; right: 17px; }
+.pin[data-city="nanjing"].on b { right: 28px; }
+/* From far away the four pins in China are too close together for four names. */
+.far .pin:is([data-city="jinan"], [data-city="nanjing"], [data-city="shanghai"], [data-city="beijing"]):not(.on) b { display: none; }
+/* These two would run into the New York pin and off the right edge, so they sit under their pins. */
+.far .pin:is([data-city="san-francisco"], [data-city="kyoto"]):not(.on) b { left: -11px; top: 5px; }
+.far .pin[data-city="kyoto"]:not(.on) b { left: auto; right: -20px; }
+.far .pin[data-city="beijing"]:not(.on)::after { content: "China"; position: absolute; right: 17px; top: -27px; font: 400 1rem/1 var(--wide); letter-spacing: -.02em; }
+.stops { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; padding: 0 var(--edge) 30vh; }
+.stops > * > * { pointer-events: auto; }
+.stops header { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2.4rem; }
+.stops h1 { width: max-content; font-size: clamp(4rem, 13vw, 12rem); letter-spacing: -.045em; }
+.stops header p { width: max-content; max-width: 100%; margin-top: 1rem; font-size: 1.25rem; }
+.stops header ul { width: max-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin-top: .9rem; }
+.stops header a { display: block; padding-block: .3rem; color: var(--soft); }
+.stops header a:hover { color: var(--orange); }
+.stop { width: min(46vw, 44rem); margin: 34vh 0 0 auto; scroll-margin-top: 14vh; }
+.stop h2 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); }
+.stop > p { margin-top: .6rem; color: var(--soft); font-size: 1.25rem; }
+.stop figure { margin-top: 1.8rem; }
+/* --r is the shape of the photo, so its space is kept before it loads and the map stays in step. */
+.stop img { width: min(100%, 82vh * var(--r)); height: auto; border-radius: 6px; background: #14181b; }
+.stops .free { margin: 60vh 0 0; font: 400 clamp(1.7rem, 3.4vw, 3.2rem)/1.05 var(--wide); letter-spacing: -.03em; max-width: 12em; }
+.still .map-stage { position: relative; }
 
 /* Contact */
 #contact picture { display: contents; }
@@ -360,7 +452,7 @@ dialog::backdrop { background: #000000a8; }
 .trace ol { border-top: 1px solid #0b0d0f73; }
 .trace li { border-bottom: 1px solid #0b0d0f73; }
 .trace li a { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: baseline; gap: 1rem; padding: .5rem 0; text-decoration: none; font: 400 1rem var(--mono); transition: padding .5s var(--out); }
-.trace b { font: 400 clamp(1.5rem, min(5vw, 6.2dvh), 3.6rem)/1.05 var(--wide); letter-spacing: -.035em; }
+.trace b { font: 400 clamp(1.35rem, min(5vw, 4.9dvh), 3.6rem)/1.05 var(--wide); letter-spacing: -.035em; }
 .trace li a:hover, .trace li a[aria-current] { padding-left: 1.5rem; }
 .trace li a:focus-visible { outline-offset: -3px; box-shadow: none; }
 .console { width: min(56rem, 94vw); background: var(--night); color: #eef1f0; border: 1px solid #ffffff4d; border-radius: 10px 10px 2.6rem 10px; corner-bottom-right-shape: bevel; }
@@ -376,6 +468,12 @@ dialog::backdrop { background: #000000a8; }
   .wins li:nth-child(3n + 2) { translate: none; }
   .wins li:nth-child(even) { translate: 0 4rem; }
   .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .players ol { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .players li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 1.4rem; align-items: start; }
+  .players li::before { grid-column: 1 / -1; }
+  .players img { height: auto; aspect-ratio: 4 / 5; }
+  .players h3 { margin-top: 0; }
+  .players .run, .players li p { min-height: 0; }
 }
 
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
@@ -419,7 +517,21 @@ dialog::backdrop { background: #000000a8; }
   .facts .season-links { grid-template-columns: minmax(0, 1fr); }
   .facts .season-links b { font-size: 19vw; }
   .facts .season-links li + li a { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-  .route .plug-text { right: var(--edge); }
+  .route .plug-text, .court .plug-text { right: var(--edge); }
+  .court { height: 440vh; }
+  .court .plug-text { width: auto; }
+  .court .plug-stage::after { background: linear-gradient(0deg, #ff4b0a 30%, #ff4b0a00 52%); }
+  /* The map takes the top of the screen and the photos pass below it. */
+  .map-stage { height: 44vh; height: 44svh; z-index: 1; border-bottom: 1px solid var(--line); }
+  .stops { margin-top: 0; padding-bottom: 6rem; }
+  .stops header { height: auto; padding-top: 2.4rem; }
+  .stops h1 { font-size: 21vw; }
+  .stops header p, .stops header ul { width: auto; }
+  .stop { width: auto; margin-top: 7rem; scroll-margin-top: calc(44vh + 1.5rem); }
+  .stop img { width: 100%; }
+  .stops .free { margin-top: 8rem; }
+  .far .pin b, .far .pin::after { display: none; }
+  .pin.on b { font-size: 1.2rem; }
   .still .route .plug-stage img { object-position: 66% 50%; }
   .season-links span { font-size: .95rem; }
   .season-when { margin-top: 1.2rem; }
@@ -458,6 +570,8 @@ dialog::backdrop { background: #000000a8; }
 .swipe .reel h1 { margin: 0; scroll-snap-align: start; scroll-margin-left: var(--edge); } /* or the first photo snaps to the middle and hides it */
 .swipe .reel-note { margin-top: calc(var(--y) * 1.4px); width: min(22rem, 74vw); }
 .swipe .reel figure { --s: 5.6px; width: min(80vw, calc(var(--w) * var(--s))); margin-top: calc(var(--y) * 1.4px); scroll-snap-align: center; }
+.swipe .reel-pair { width: min(80vw, calc(var(--w) * 5.6px)); margin-top: calc(var(--y) * 1.4px); gap: .8rem; scroll-snap-align: center; }
+.swipe .reel .reel-pair figure { scroll-snap-align: none; }
 
 /* Moving between pages: the new page wipes up over the old one. The top bar stays put. */
 @view-transition { navigation: auto; }

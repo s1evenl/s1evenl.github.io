@@ -8,6 +8,8 @@ const PAGES = [
   { id: 'space', name: 'Space' },
   { id: 'skills', name: 'Skills' },
   { id: 'life', name: 'Life' },
+  { id: 'tennis', name: 'Tennis' },
+  { id: 'places', name: 'Places' },
   { id: 'family', name: 'Family' },
   { id: 'contact', name: 'Contact' },
 ];
@@ -16,6 +18,11 @@ const PAGES = [
 function pageAt(path, pages = PAGES) {
   const id = path.split('/').pop().replace(/\.html$/, '') || 'index';
   return pages.findIndex(p => p.id === id); // -1 on the "not found" page
+}
+
+// Longitude and latitude to a spot on the Mercator map in land.js, which counts as 1000 units across.
+function mapXY(lon, lat) {
+  return [(lon + 180) / 360 * 1000, (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) * 500];
 }
 
 function caesar(text, shift) {
@@ -61,4 +68,4 @@ function parseCommand(line, tree = COMMANDS) {
   return path.length ? { error: 'incomplete' } : { command: '' };
 }
 
-if (typeof module !== 'undefined') module.exports = { PAGES, pageAt, caesar, parseCommand };
+if (typeof module !== 'undefined') module.exports = { PAGES, pageAt, mapXY, caesar, parseCommand };

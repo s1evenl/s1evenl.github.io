@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennis, Steven Liang</title>
+  <meta name="description" content="I started with ping pong and moved to tennis because I wanted to run more.">
+  <meta name="theme-color" content="#ff4b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://s1evenl.github.io/tennis.html">
+  <meta property="og:title" content="Tennis, Steven Liang">
+  <meta property="og:description" content="I started with ping pong and moved to tennis because I wanted to run more.">
+  <meta property="og:image" content="https://s1evenl.github.io/images/share.png">
+  <meta property="og:image:alt" content="Steven Liang in large letters behind a clear network connector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4b0a' d='M2 10h6V6h4V2h8v4h4v4h6v20H2z'/%3E%3Cpath stroke='%230c0e10' stroke-width='2' d='M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="orange">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
+    </a>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-solid" id="open-console" aria-haspopup="dialog">Console</button>
+      <button type="button" class="btn btn-menu" id="open-trace" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- script.js draws the table and the court from their real sizes, and moves the view as you scroll. -->
+    <section id="court" class="plug court" data-theme="orange">
+      <div class="plug-stage">
+        <canvas id="court-view" role="img" aria-label="A ping pong table beside a full tennis court, drawn at the same scale, with footprints all over the court"></canvas>
+        <div class="plug-text">
+          <div class="step">
+            <h1>Tennis</h1>
+            <p>I started with ping pong. The table is 2.74&nbsp;m long, so the next ball is only a step or two away.</p>
+          </div>
+          <div class="step">
+            <h2>I wanted to run more</h2>
+            <p>So I moved to tennis. This court is at the same scale as the table. The singles court covers about 47 times the area.</p>
+          </div>
+          <div class="step">
+            <h2>Now I play it and follow it</h2>
+            <p>I love being out on court, and I love watching the professionals do it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tennis-team" class="wide-photo" data-theme="day">
+      <figure><img class="whole-team" src="images/tennis.jpg" width="1216" height="684" alt="The Troy tennis team in two rows on the grass, in front of a Troy Warriors board" loading="lazy"><figcaption>The Troy tennis team</figcaption></figure>
+    </section>
+
+    <section id="players" class="players" data-theme="night">
+      <!-- Each portrait flows apart into a looping clip while you hover over the player. data-clip is the clip's id on GIPHY, data-from and data-until are the seconds to loop between, for a clip that is longer than its good part. -->
+      <h2>My top five</h2>
+      <ol>
+        <li>
+          <button type="button" class="watch" data-clip="k9jPpJsbblWDfHrSjh"><img src="images/players/musetti.webp" width="800" height="1000" alt="Lorenzo Musetti hitting a backhand on clay" loading="lazy"></button>
+          <div>
+            <h3>Lorenzo<br>Musetti</h3>
+            <dl>
+              <div><dt>World ranking</dt><dd>27</dd></div>
+              <div><dt>Career high</dt><dd>5</dd></div>
+              <div><dt>Tour titles</dt><dd>3</dd></div>
+              <div><dt>Majors won</dt><dd>0</dd></div>
+              <div class="run"><dt>Best major</dt><dd>Semifinals at Wimbledon 2024 and the French Open 2025</dd></div>
+              <div class="run"><dt>Best point</dt><dd><a href="https://www.youtube.com/watch?v=Oy2Vt8TZLzI">Backhand past Djokovic, Australian Open 2026</a></dd></div>
+            </dl>
+            <p>Olympic bronze in Paris, and a one-handed backhand.</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="watch" data-clip="45191hXpXKEiSyiPuq"><img src="images/players/fritz.webp" width="800" height="1000" alt="Taylor Fritz in a white headband, looking across the court" loading="lazy"></button>
+          <div>
+            <h3>Taylor<br>Fritz</h3>
+            <dl>
+              <div><dt>World ranking</dt><dd>9</dd></div>
+              <div><dt>Career high</dt><dd>4</dd></div>
+              <div><dt>Tour titles</dt><dd>12</dd></div>
+              <div><dt>Majors won</dt><dd>0</dd></div>
+              <div class="run"><dt>Best major</dt><dd>Final at the US Open 2024</dd></div>
+              <div class="run"><dt>Best point</dt><dd><a href="https://www.youtube.com/watch?v=QuAAzhVN0TY">The long rally with Tiafoe, US Open 2024</a></dd></div>
+            </dl>
+            <p>Won Indian Wells in 2022, and Olympic bronze in doubles.</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="watch" data-clip="gjHUT6fJs4AN4Z7pDW"><img src="images/players/zverev.webp" width="800" height="1000" alt="Alexander Zverev in a black headband and shirt" loading="lazy"></button>
+          <div>
+            <h3>Alexander<br>Zverev</h3>
+            <dl>
+              <div><dt>World ranking</dt><dd>1</dd></div>
+              <div><dt>Career high</dt><dd>1</dd></div>
+              <div><dt>Tour titles</dt><dd>26</dd></div>
+              <div><dt>Majors won</dt><dd>2</dd></div>
+              <div class="run"><dt>Best major</dt><dd>Champion at the French Open and US Open 2026</dd></div>
+              <div class="run"><dt>Best point</dt><dd><a href="https://www.youtube.com/watch?v=_ijypTn7tZc">49 shots to save match point, Montreal 2017</a></dd></div>
+            </dl>
+            <p>Olympic gold in Tokyo.</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="watch" data-clip="imT6iLlfbM7JbgqklY" data-from="5.3" data-until="6.5"><img src="images/players/jodar.webp" width="800" height="1000" alt="Rafael Jódar about to serve" loading="lazy"></button>
+          <div>
+            <h3>Rafael<br>Jódar</h3>
+            <dl>
+              <div><dt>World ranking</dt><dd>10</dd></div>
+              <div><dt>Career high</dt><dd>10</dd></div>
+              <div><dt>Tour titles</dt><dd>1</dd></div>
+              <div><dt>Majors won</dt><dd>0</dd></div>
+              <div class="run"><dt>Best major</dt><dd>Quarterfinals at the French Open 2026</dd></div>
+              <div class="run"><dt>Best point</dt><dd><a href="https://www.youtube.com/watch?v=PBpAI9vyQ30">Defense into attack against Shelton, ATP Finals 2026</a></dd></div>
+            </dl>
+            <p>Reached the top 10 in his first year on tour.</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="watch" data-clip="hJ9wo6pxFEQHHUGr2g"><img src="images/players/alcaraz.webp" width="800" height="1000" alt="Carlos Alcaraz in a dinner jacket at an awards night" loading="lazy"></button>
+          <div>
+            <h3>Carlos<br>Alcaraz</h3>
+            <dl>
+              <div><dt>World ranking</dt><dd>3</dd></div>
+              <div><dt>Career high</dt><dd>1</dd></div>
+              <div><dt>Tour titles</dt><dd>30</dd></div>
+              <div><dt>Majors won</dt><dd>7</dd></div>
+              <div class="run"><dt>Best major</dt><dd>Champion at all four</dd></div>
+              <div class="run"><dt>Best point</dt><dd><a href="https://www.youtube.com/watch?v=QSF41MQvPRs">ATP Hot Shot of the Year, Monte-Carlo 2025</a></dd></div>
+            </dl>
+            <p>The youngest man to win every major.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="credits">Rankings and results as of December 2026. Clips by <a href="https://giphy.com/gifs/k9jPpJsbblWDfHrSjh">Tennis TV (Musetti)</a>, <a href="https://giphy.com/gifs/gjHUT6fJs4AN4Z7pDW">Tennis TV (Zverev)</a>, <a href="https://giphy.com/gifs/45191hXpXKEiSyiPuq">Wimbledon (Fritz)</a>, <a href="https://giphy.com/gifs/hJ9wo6pxFEQHHUGr2g">Wimbledon (Alcaraz)</a> and <a href="https://giphy.com/gifs/imT6iLlfbM7JbgqklY">Virginia Athletics (Jódar)</a>, through GIPHY. Player photos, cropped: <a href="https://commons.wikimedia.org/wiki/File:Musetti_MCM23_(11)_(52883593753).jpg">Musetti by si.robi</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Taylor_Fritz_-_Delray_Beach_Open_Final_Round_(cropped).jpg">Fritz by Rickmunroe01</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Alexander_Zverev_in_Miami.jpg">Zverev by Rick Munroe</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Rafael_J%C3%B3dar_Roland_Garros_2026_(cropped).jpg">Jódar by Crosscourt View</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Carlos_Alcaraz_-_240422_192324_(cropped).jpg">Alcaraz by Barcex</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+    </section>
+
+    <a class="next" href="places.html"><span>Next hop</span> <b>Places</b></a>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

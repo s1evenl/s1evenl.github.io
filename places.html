@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Places, Steven Liang</title>
+  <meta name="description" content="Eight cities on one map, in photos I took myself.">
+  <meta name="theme-color" content="#0b0d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://s1evenl.github.io/places.html">
+  <meta property="og:title" content="Places, Steven Liang">
+  <meta property="og:description" content="Eight cities on one map, in photos I took myself.">
+  <meta property="og:image" content="https://s1evenl.github.io/images/share.png">
+  <meta property="og:image:alt" content="Steven Liang in large letters behind a clear network connector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4b0a' d='M2 10h6V6h4V2h8v4h4v4h6v20H2z'/%3E%3Cpath stroke='%230c0e10' stroke-width='2' d='M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Special+Gothic+Expanded+One&family=Special+Gothic:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="night">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Steven Liang, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10h6V6h4V2h8v4h4v4h6v20H2z"/><path class="pins" d="M8 30v-9m4 9v-9m4 9v-9m4 9v-9m4 9v-9"/></svg>
+    </a>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-solid" id="open-console" aria-haspopup="dialog">Console</button>
+      <button type="button" class="btn btn-menu" id="open-trace" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The map stays put while the photos scroll. script.js flies it to each article's data-at (longitude, latitude) and adds the pins. -->
+    <section id="places" class="places" data-theme="night">
+      <div class="map-stage" id="map-stage" aria-hidden="true"><canvas id="map"></canvas></div>
+      <div class="stops" id="stops">
+        <header>
+          <h1>Places</h1>
+          <p>Eight cities, ten photos, and I took every one of them.</p>
+          <ul>
+            <li><a href="#san-francisco">San Francisco</a></li>
+            <li><a href="#new-york">New York</a></li>
+            <li><a href="#istanbul">Istanbul</a></li>
+            <li><a href="#beijing">Beijing</a></li>
+            <li><a href="#jinan">Jinan</a></li>
+            <li><a href="#nanjing">Nanjing</a></li>
+            <li><a href="#shanghai">Shanghai</a></li>
+            <li><a href="#kyoto">Kyoto</a></li>
+          </ul>
+        </header>
+        <article class="stop" id="san-francisco" data-at="-122.48 37.83">
+          <h2>San Francisco</h2>
+          <p>United States</p>
+          <figure><img style="--r:0.753" src="images/places/golden-gate.webp" width="1032" height="1370" alt="The Golden Gate Bridge with its tower fading into fog, above a green hillside" loading="lazy"><figcaption>Foggy Gate Bridge</figcaption></figure>
+        </article>
+        <article class="stop" id="new-york" data-at="-73.98 40.75">
+          <h2>New York</h2>
+          <p>United States</p>
+          <figure><img style="--r:0.818" src="images/places/empire-state.webp" width="1034" height="1264" alt="Manhattan at night from high up, lit windows all the way to the horizon" loading="lazy"><figcaption>From the Empire State Building</figcaption></figure>
+          <figure><img style="--r:0.696" src="images/places/times-square.webp" width="1018" height="1462" alt="Times Square at night, with bright screens above a crowd on the red steps" loading="lazy"><figcaption>Times Square</figcaption></figure>
+          <figure><img style="--r:1.341" src="images/places/brooklyn-bridge.webp" width="1035" height="772" alt="The Lower Manhattan skyline at dusk, seen through the steel of the Brooklyn Bridge" loading="lazy"><figcaption>From the Brooklyn Bridge</figcaption></figure>
+        </article>
+        <article class="stop" id="istanbul" data-at="28.98 41.01">
+          <h2>Istanbul</h2>
+          <p>Turkey</p>
+          <figure><img style="--r:1.313" src="images/places/istanbul.webp" width="1014" height="772" alt="The Blue Mosque lit pink at dusk, behind trees and a rooftop restaurant" loading="lazy"><figcaption>The Blue Mosque at dusk</figcaption></figure>
+        </article>
+        <article class="stop" id="beijing" data-at="116.40 39.90">
+          <h2>Beijing</h2>
+          <p>China</p>
+          <figure><img style="--r:0.910" src="images/places/beijing.webp" width="1028" height="1130" alt="Sunlight on a narrow canal between rows of willow trees" loading="lazy"><figcaption>Willows along the water</figcaption></figure>
+        </article>
+        <article class="stop" id="jinan" data-at="117.00 36.67">
+          <h2>Jinan</h2>
+          <p>China</p>
+          <figure><img style="--r:0.901" src="images/places/jinan.webp" width="1016" height="1128" alt="The moon over dark water, with a bridge and willows lit in gold" loading="lazy"><figcaption>A bridge under the moon</figcaption></figure>
+        </article>
+        <article class="stop" id="nanjing" data-at="118.80 32.06">
+          <h2>Nanjing</h2>
+          <p>China</p>
+          <figure><img style="--r:1.334" src="images/places/nanjing.webp" width="1030" height="772" alt="A lake at dusk with a lit pagoda and pavilions reflected in the water" loading="lazy"><figcaption>On the water at dusk</figcaption></figure>
+        </article>
+        <article class="stop" id="shanghai" data-at="121.47 31.23">
+          <h2>Shanghai</h2>
+          <p>China</p>
+          <figure><img style="--r:0.959" src="images/places/shanghai.webp" width="1026" height="1070" alt="The Shanghai skyline at night, its colors reflected in the river" loading="lazy"><figcaption>Hai from Shanghai</figcaption></figure>
+        </article>
+        <article class="stop" id="kyoto" data-at="135.77 35.00">
+          <h2>Kyoto</h2>
+          <p>Japan</p>
+          <figure><img style="--r:1.338" src="images/places/kyoto.webp" width="1034" height="773" alt="Wide stone steps leading up to a temple hall between trees" loading="lazy"><figcaption>Temple steps</figcaption></figure>
+        </article>
+        <p class="free">These photos are all mine. Use them if you like.</p>
+      </div>
+    </section>
+
+    <a class="next" href="family.html"><span>Next hop</span> <b>Family</b></a>
+  </main>
+
+  <script src="land.js"></script>
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
