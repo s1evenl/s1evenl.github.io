@@ -519,6 +519,9 @@ interface CyberPatriot
 interface SpaceSettlement
  description Networks and satellites for Ad Astra
 !
+interface SpaceApps
+ description Radar for The Breathing Ground
+!
 interface Cyber4Youth
  description In progress
 !
@@ -752,6 +755,19 @@ const court = (() => {
 /* ---------- Tennis: hover over a player and the portrait flows apart into a looping clip ---------- */
 
 // Scrolling can slide a player under a resting mouse, and browsers report that as a hover. Only a mouse that moves by itself counts.
+/* The match video comes from YouTube only after a press. Opening the link in a new tab still works. */
+$('#play-match')?.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const video = document.createElement('iframe');
+  video.src = 'https://www.youtube-nocookie.com/embed/2WZ7nM-sgF4?start=17&autoplay=1';
+  video.title = 'Davis Cup Final 2026, deciding doubles, highlights';
+  video.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  video.referrerPolicy = 'strict-origin-when-cross-origin';
+  e.target.closest('.board').replaceChildren(video);
+  video.focus();
+});
+
 const mouse = { x: NaN, y: NaN, moved: false, scrolled: -1e4 };
 addEventListener('scroll', () => { mouse.scrolled = performance.now(); }, { passive: true });
 addEventListener('pointermove', e => {

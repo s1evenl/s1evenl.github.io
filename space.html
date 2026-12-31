@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ad Astra, Steven Liang</title>
-  <meta name="description" content="Ad Astra is a space settlement design that tied for first place in the National Space Society's contest.">
+  <title>Space, Steven Liang</title>
+  <meta name="description" content="From a settlement above Europa to radar over California: the space projects Steven Liang has worked on.">
   <meta name="theme-color" content="#0b0d0f">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://s1evenl.github.io/space.html">
-  <meta property="og:title" content="Ad Astra, Steven Liang">
-  <meta property="og:description" content="Ad Astra is a space settlement design that tied for first place in the National Space Society's contest.">
+  <meta property="og:title" content="Space, Steven Liang">
+  <meta property="og:description" content="From a settlement above Europa to radar over California: the space projects Steven Liang has worked on.">
   <meta property="og:image" content="https://s1evenl.github.io/images/share-space.jpg">
   <meta property="og:image:alt" content="A ring-shaped space settlement">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,18 +38,80 @@
       <div class="space-stage">
         <img src="images/render/space.webp" alt="A ring-shaped space settlement with lit windows, linked by orange beams to satellites above a planet">
         <div class="space-text">
-          <h1>Ad Astra</h1>
-          <p>My team designed a space settlement for the National Space Society's contest. We tied for first place in the 10th grade large group.</p>
-          <p class="fine">This picture is a 3D illustration made for this site, not the team's own design.</p>
+          <h1>Space</h1>
+          <p>The space projects I've worked on with my teams.</p>
+          <ul class="jump">
+            <li><a href="#ad-astra">Ad Astra</a></li>
+            <li><a href="#space-apps">NASA Space Apps</a></li>
+            <li class="blank"><a href="#nss">Another NSS contest</a></li>
+            <li class="blank"><a href="#moon-base">Moon base challenge</a></li>
+            <li><a href="#spacex">SpaceX</a></li>
+          </ul>
+          <p class="fine">This picture is a 3D illustration made for this site. Our real design is further down.</p>
         </div>
       </div>
     </section>
 
-    <section id="astra" data-theme="day">
+    <section id="ad-astra" class="astra" data-theme="night">
+      <div>
+        <h2>Ad Astra</h2>
+        <p>A home for about 40,000 people, in orbit around Jupiter's moon Europa. Seven of us spent nearly thirteen months designing it, and the report runs to 66 pages.</p>
+        <p>Three spinning rings surround one long core. Ships dock at the middle ring, and food grows in the other two.</p>
+        <p>It tied for first place in the 10th grade large group of the National Space Society's Space Settlement Contest.</p>
+      </div>
+      <figure><img src="images/ad-astra.webp" width="1600" height="1390" alt="Our computer model of the settlement: three wheel-shaped rings with blue panels around a gray core, in front of Europa" loading="lazy"></figure>
+    </section>
+
+    <section id="networks" data-theme="day">
       <div class="story">
         <div>
-          <h2>Networks and satellites</h2>
-          <p>I designed the settlement's industrial networks and its satellite system.</p>
+          <h2>EuropaNet</h2>
+          <p>This chapter is mine. Ad Astra is too far away to lean on Earth's internet, so I designed a network that runs on its own.</p>
+          <p>It has three layers. About 1,200 access switches connect people's devices, distribution switches decide who can talk to whom, and a core moves everything between them. If a link goes down, OSPF finds the next shortest path.</p>
+          <p>One /14 block gives the settlement 262,144 addresses, so there is room to grow.</p>
+        </div>
+        <figure class="tiers">
+          <div role="img" aria-label="Network diagram, top to bottom: servers, a router, a firewall, two linked distribution switches, three access switches that each connect to both, and people's devices">
+            <svg viewBox="0 0 600 600" aria-hidden="true">
+              <path id="links" pathLength="1" d="M300 50V250M300 250L200 350M300 250L400 350M200 350H400M200 350L100 450M200 350L300 450M200 350L500 450M400 350L100 450M400 350L300 450M400 350L500 450M100 450V550M300 450V550M500 450V550"/>
+              <use class="lit" href="#links"/>
+            </svg>
+            <p style="grid-area:1/3/2/5"><b>Servers</b></p>
+            <p style="grid-area:2/3/3/5"><b>Router</b>ASR 1001-X</p>
+            <p style="grid-area:3/3/4/5" class="wall"><b>Firewall</b>Firepower 4100</p>
+            <p style="grid-area:4/2/5/4"><b>Distribution</b>Catalyst 9300</p>
+            <p style="grid-area:4/4/5/6"><b>Distribution</b>Catalyst 9300</p>
+            <p style="grid-area:5/1/6/3"><b>Access</b>Catalyst 9200</p>
+            <p style="grid-area:5/3/6/5"><b>Access</b>Catalyst 9200</p>
+            <p style="grid-area:5/5/6/7"><b>Access</b>Catalyst 9200</p>
+            <p style="grid-area:6/1/7/3"><b>Laptops</b></p>
+            <p style="grid-area:6/3/7/5"><b>Wi-Fi</b></p>
+            <p style="grid-area:6/5/7/7"><b>Desktops</b></p>
+          </div>
+          <figcaption>One branch of EuropaNet, redrawn from my chapter</figcaption>
+        </figure>
+      </div>
+      <div class="story">
+        <figure class="orbits">
+          <svg viewBox="0 0 600 600" role="img" aria-label="Europa in the middle, the settlement close to it, a ring of 8 satellites, and a wider ring of 20 satellites">
+            <circle class="moon" cx="300" cy="300" r="96"/>
+            <circle class="path" cx="300" cy="300" r="185"/><circle class="path" cx="300" cy="300" r="280"/>
+            <circle class="sats inner" cx="300" cy="300" r="185" pathLength="8"/>
+            <circle class="sats outer" cx="300" cy="300" r="280" pathLength="20"/>
+            <circle class="home" cx="300" cy="300" r="138" pathLength="1"/>
+          </svg>
+          <figcaption>Europa in the middle, with the settlement in orange</figcaption>
+        </figure>
+        <div>
+          <h2>Two rings of satellites</h2>
+          <p>Two teammates and I designed these. An inner ring of about 8 satellites carries the settlement's own traffic. An outer ring of about 20 passes signals on toward Earth, with a relay station on Mars along the way.</p>
+          <p>I also helped with the docking and water systems.</p>
+        </div>
+      </div>
+      <div class="story">
+        <div>
+          <h2>Gravity from spin</h2>
+          <p>Ad Astra turns about 1.7 times a minute, so the people inside feel close to Earth's gravity. This is the formula behind that number.</p>
         </div>
         <figure><img src="images/photos/whiteboard.webp" width="1300" height="975" alt="Blue marker on a whiteboard: a = v squared over r = w squared r, where w is angular speed and r is radius" loading="lazy"><figcaption>The acceleration of anything that moves in a circle</figcaption></figure>
       </div>
@@ -60,6 +122,45 @@
         </div>
         <figure class="wide-photo"><img class="whole-team" src="images/photos/on-stage.webp" width="2000" height="1125" alt="Seven people in suits beside a lectern and a National Space Society slide, facing a seated audience" loading="lazy"><figcaption>Presenting in McLean, Virginia</figcaption></figure>
       </div>
+    </section>
+
+    <section id="space-apps" data-theme="orange">
+      <div class="split-head">
+        <h2>NASA Space Apps</h2>
+        <div>
+          <p>In one weekend, six of us built The Breathing Ground. It uses NISAR, a radar satellite from NASA and India's space agency, to show where the ground in California's San Joaquin Valley is sinking.</p>
+          <p>We didn't qualify, but it was a really good learning experience. It's where I learned to use Git and API keys.</p>
+          <a class="btn" href="https://pratheey.github.io/nasaspaceapps/">Open The Breathing Ground</a>
+        </div>
+      </div>
+      <figure class="app-shot"><img src="images/breathing-ground.webp" width="1280" height="800" alt="The app's map of the San Joaquin Valley: orange squares where the ground sank, blue where it rose, and labels for the GPS stations" loading="lazy"><figcaption>Orange sank and blue rose between November 2025 and October 2026. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions">CARTO</a></figcaption></figure>
+      <div class="story">
+        <div>
+          <h2>My part was the radar</h2>
+          <p>I measured how strongly 30 crop fields bounced the radar back, on 26 different dates.</p>
+          <p>I also tested NISAR against an older satellite, Sentinel-1. The older one came out slightly ahead, 81% of checks to 79%, and that is what we reported.</p>
+        </div>
+        <figure class="echo">
+          <div role="img" aria-label="Dot chart of radar echo strength for 30 fields. The ten almond fields sit far to the right of the alfalfa and cotton fields, so they send back a much stronger echo.">
+            <div><b>Almonds</b><span><i style="--x:82.7%"></i><i style="--x:83.2%"></i><i style="--x:85.0%"></i><i style="--x:87.2%"></i><i style="--x:87.3%"></i><i style="--x:89.2%"></i><i style="--x:89.5%"></i><i style="--x:89.6%"></i><i style="--x:92.4%"></i><i style="--x:93.7%"></i></span></div>
+            <div><b>Alfalfa</b><span><i style="--x:7.0%"></i><i style="--x:9.8%"></i><i style="--x:16.6%"></i><i style="--x:16.8%"></i><i style="--x:23.4%"></i><i style="--x:26.0%"></i><i style="--x:26.4%"></i><i style="--x:28.6%"></i><i style="--x:28.9%"></i><i style="--x:33.9%"></i></span></div>
+            <div><b>Cotton</b><span><i style="--x:4.3%"></i><i style="--x:12.7%"></i><i style="--x:12.8%"></i><i style="--x:14.1%"></i><i style="--x:15.4%"></i><i style="--x:22.6%"></i><i style="--x:23.1%"></i><i style="--x:24.3%"></i><i style="--x:24.7%"></i><i style="--x:45.0%"></i></span></div>
+            <p><span>Weaker echo</span> <span>Stronger echo</span></p>
+          </div>
+          <figcaption>Each dot is one field near Corcoran on November 24, 2025. Almond trees stand out.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Steven: two projects to fill in. Write the text, then delete the word blank here and in the list at the top of the page. -->
+    <section id="nss" class="blank" data-theme="night">
+      <div class="split-head"><h2>Another NSS contest</h2><p>Add the contest's name, the year, what your team made, your part, and how it went.</p></div>
+    </section>
+    <section id="moon-base" class="blank" data-theme="night">
+      <div class="split-head"><h2>Moon base challenge</h2><p>Add who runs the challenge, the year, what your team made, your part, and how it went.</p></div>
+    </section>
+
+    <section id="spacex" data-theme="day">
       <div class="story rocket">
         <figure><img src="images/rocket.webp" width="816" height="1224" alt="Seven people arm in arm under a Falcon 9 booster standing on its landing legs" loading="lazy"></figure>
         <div>
